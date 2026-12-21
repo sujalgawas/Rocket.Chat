@@ -25,6 +25,8 @@ export type UiKitCoreAppBlockActionPayload = Pick<
 		  }
 		| undefined;
 	room: IRoom['_id'] | undefined;
+	/** The thread the interaction came from, when it came from one. */
+	tmid?: IMessage['_id'];
 };
 
 export type UiKitCoreAppViewClosedPayload = Pick<UiKit.ViewClosedUserInteraction, 'type' | 'triggerId'> & {

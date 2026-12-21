@@ -137,6 +137,7 @@ router.post('/:id', async (req: UiKitUserInteractionRequest, res, next) => {
 					user,
 					visitor,
 					room,
+					tmid: thread?.tmid,
 				});
 
 				if (!(await isComposerInteractionAllowed(result, { appId, userId: user?._id, rid: room, mid: message, thread }))) {
