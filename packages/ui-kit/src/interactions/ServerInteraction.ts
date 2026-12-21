@@ -89,6 +89,25 @@ type ReportErrorsServerInteraction = {
 	errors: { [field: string]: string }[];
 };
 
+type ComposerInsertServerInteraction = {
+	type: 'composer.insert';
+	triggerId: string;
+	appId: string;
+	rid: string;
+	tmid?: string;
+	text: string;
+	mode?: 'replace' | 'append';
+};
+
+type ComposerQuoteServerInteraction = {
+	type: 'composer.quote';
+	triggerId: string;
+	appId: string;
+	rid: string;
+	tmid?: string;
+	mid: string;
+};
+
 export type ServerInteraction =
 	| OpenModalServerInteraction
 	| PushModalServerInteraction
@@ -101,7 +120,9 @@ export type ServerInteraction =
 	| OpenContextualBarServerInteraction
 	| UpdateContextualBarServerInteraction
 	| CloseContextualBarServerInteraction
-	| ReportErrorsServerInteraction;
+	| ReportErrorsServerInteraction
+	| ComposerInsertServerInteraction
+	| ComposerQuoteServerInteraction;
 
 export const isOpenModalServerInteraction = typia.createIs<OpenModalServerInteraction>();
 export const isPushModalServerInteraction = typia.createIs<PushModalServerInteraction>();
@@ -115,6 +136,8 @@ export const isOpenContextualBarServerInteraction = typia.createIs<OpenContextua
 export const isUpdateContextualBarServerInteraction = typia.createIs<UpdateContextualBarServerInteraction>();
 export const isCloseContextualBarServerInteraction = typia.createIs<CloseContextualBarServerInteraction>();
 export const isReportErrorsServerInteraction = typia.createIs<ReportErrorsServerInteraction>();
+export const isComposerInsertServerInteraction = typia.createIs<ComposerInsertServerInteraction>();
+export const isComposerQuoteServerInteraction = typia.createIs<ComposerQuoteServerInteraction>();
 
 export const isServerInteraction = (input: unknown): input is ServerInteraction =>
 	isOpenModalServerInteraction(input) ||
@@ -128,4 +151,6 @@ export const isServerInteraction = (input: unknown): input is ServerInteraction 
 	isOpenContextualBarServerInteraction(input) ||
 	isUpdateContextualBarServerInteraction(input) ||
 	isCloseContextualBarServerInteraction(input) ||
-	isReportErrorsServerInteraction(input);
+	isReportErrorsServerInteraction(input) ||
+	isComposerInsertServerInteraction(input) ||
+	isComposerQuoteServerInteraction(input);
